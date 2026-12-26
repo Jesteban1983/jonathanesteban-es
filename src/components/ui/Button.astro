@@ -1,0 +1,65 @@
+---
+export interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  external?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'primary', size = 'md', external = false } = Astro.props;
+
+const baseClasses =
+  'relative inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-accent-brand overflow-hidden';
+
+const variantClasses = {
+  primary:
+    'bg-accent-cta text-white shadow-lg shadow-accent-cta/25 hover:shadow-accent-cta/50 hover:brightness-110',
+  secondary:
+    'border border-border-subtle bg-bg-surface/80 backdrop-blur-sm text-text-primary hover:bg-bg-surface-elevated hover:border-accent-brand/30 hover:shadow-glow',
+  ghost:
+    'text-text-secondary hover:text-text-primary hover:bg-bg-surface-elevated',
+};
+
+const sizeClasses = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-6 py-3 text-base',
+  lg: 'px-8 py-4 text-lg',
+};
+
+// Shimmer overlay solo para primary
+const shimmerOverlay = variant === 'primary'
+  ? '<span class="pointer-events-none absolute inset-0 animate-shimmer" aria-hidden="true"></span>'
+  : '';
+---
+
+{
+  href ? (
+    external ? (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${Astro.props.class ?? ''}`}
+      >
+        {variant === 'primary' && <span class="pointer-events-none absolute inset-0 animate-shimmer" aria-hidden="true"></span>}
+        <span class="relative z-10 inline-flex items-center gap-2"><slot /></span>
+      </a>
+    ) : (
+      <a
+        href={href}
+        class={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${Astro.props.class ?? ''}`}
+      >
+        {variant === 'primary' && <span class="pointer-events-none absolute inset-0 animate-shimmer" aria-hidden="true"></span>}
+        <span class="relative z-10 inline-flex items-center gap-2"><slot /></span>
+      </a>
+    )
+  ) : (
+    <button
+      class={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${Astro.props.class ?? ''}`}
+    >
+        {variant === 'primary' && <span class="pointer-events-none absolute inset-0 animate-shimmer" aria-hidden="true"></span>}
+        <span class="relative z-10 inline-flex items-center gap-2"><slot /></span>
+    </button>
+  )
+}

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import BentoServices from '../components/sections/BentoServices.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import TrustProtocol from '../components/sections/TrustProtocol.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import FaqAccordion from '../components/sections/FaqAccordion.astro';
+import B2bBridge from '../components/sections/B2bBridge.astro';
+import { SITE, FAQ } from '../data/siteConfig';
+
+// JSON-LD para FAQPage
+const faqLd = {
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={SITE.name + ' — Soporte técnico informático en L\'Hospitalet, Barcelona y remoto'}
+  description={SITE.description}
+  isHome={true}
+  jsonLd={faqLd}
+>
+  <!-- view-transition-name: hero -->
+  <div style="view-transition-name: hero-section">
+    <Hero />
+  </div>
+  <BentoServices />
+  <TrustProtocol />
+  <!-- view-transition-name: pricing -->
+  <div style="view-transition-name: pricing-section">
+    <Pricing />
+  </div>
+  <Reviews />
+  <!-- view-transition-name: faq -->
+  <div style="view-transition-name: faq-section">
+    <FaqAccordion />
+  </div>
+  <B2bBridge />
+</BaseLayout>

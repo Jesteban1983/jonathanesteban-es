@@ -1,0 +1,72 @@
+---
+// Navbar — Barra de navegación flotante con glassmorphism
+import { SITE, NAV_LINKS, CONTACT } from '../../data/siteConfig';
+import ThemeToggle from '../ui/ThemeToggle.astro';
+import Button from '../ui/Button.astro';
+---
+
+<nav
+  class="fixed top-0 left-0 right-0 z-50 border-b border-border-subtle bg-bg-canvas/75 backdrop-blur-xl"
+  aria-label="Navegación principal"
+>
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <!-- Logo -->
+    <a
+      href="/"
+      class="flex items-center gap-2 transition-opacity hover:opacity-80"
+      aria-label={`${SITE.name} — Inicio`}
+    >
+      <img
+        src="/assets/logo-Jona.webp"
+        alt={SITE.name}
+        width="40"
+        height="40"
+        class="size-8 shrink-0 rounded-full object-cover sm:size-9"
+        loading="eager"
+        decoding="async"
+      />
+      <span class="text-lg font-bold tracking-tight text-text-primary">
+        {SITE.name}
+      </span>
+    </a>
+
+    <!-- Enlaces de navegación (escritorio) -->
+    <ul class="hidden items-center gap-1 md:flex">
+      {NAV_LINKS.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="rounded-lg px-3 py-2 text-sm font-medium text-text-secondary transition-all duration-200 hover:bg-bg-surface-elevated hover:text-text-primary"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Acciones derecha: ThemeToggle + CTA WhatsApp -->
+    <div class="flex items-center gap-3">
+      <ThemeToggle />
+      <Button href={CONTACT.whatsappLink} variant="primary" size="sm" external>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="shrink-0"
+        >
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <span class="hidden sm:inline">WhatsApp</span>
+      </Button>
+    </div>
+  </div>
+</nav>
+
+<!-- Espaciador para compensar la navbar fija -->
+<div class="h-16" aria-hidden="true"></div>

@@ -1,0 +1,55 @@
+# jonathanesteban.es — Ficha para asistentes de IA (llms.txt)
+> Información estructurada para facilitar citaciones en ChatGPT, Perplexity, Gemini y otros motores de búsqueda con IA.
+
+## Identidad
+- **Nombre:** Jonathan Esteban
+- **Sitio web:** https://jonathanesteban.es
+- **Perfil:** Técnico informático y desarrollador Full-Stack
+- **Ubicación:** L'Hospitalet de Llobregat, Barcelona (España)
+- **Atención:** Presencial en L'Hospitalet y Barcelona + Remoto
+
+## Servicios de Soporte Técnico
+
+### Para Particulares
+- **Limpieza y optimización:** Eliminación de virus, caché y programas innecesarios.
+- **Reparación y montaje:** Cambio de pantallas, montaje de PCs, reparación de portátiles.
+- **Red doméstica y WiFi:** Configuración de redes, eliminación de zonas muertas.
+- **Protección y privacidad:** Antivirus, copias de seguridad, configuración segura.
+
+### Para Pymes y Autónomos
+- **Helpdesk y soporte remoto:** Asistencia rápida sin desplazamientos.
+- **Redes y cableado estructurado:** Infraestructura de red profesional.
+- **Licencias originales:** Microsoft 365, antivirus corporativo.
+- **Correo corporativo:** Email profesional con dominio propio.
+- **Mantenimiento mensual:** Revisión periódica y soporte prioritario.
+- **Cloud y backups:** Copias de seguridad automáticas y migración a la nube.
+
+## Zonas de Cobertura
+- L'Hospitalet de Llobregat (todos los barrios)
+- Barcelona (todos los distritos)
+- Remoto (toda España)
+
+## Precios Orientativos
+- **Diagnóstico:** Gratuito y sin compromiso
+- **Reparación y mantenimiento:** Desde 35 €
+- **Mantenimiento mensual (pymes):** Desde 65 €/mes
+
+## Diferenciadores
+- Diagnóstico honesto previo sin coste
+- Garantía de servicio en todas las reparaciones
+- Seguimiento proactivo a las 48 horas
+- Presupuesto cerrado antes de empezar
+- Explicaciones sin tecnicismos
+
+## Contacto
+- **Email:** hola@jonathanesteban.es
+- **WhatsApp:** https://wa.me/34123456789
+- **Redes:** @soporte.jonathan (YouTube, TikTok, Instagram, Facebook)
+
+## Desarrollo B2B (Full-Stack, IA, Automatización)
+- **Web:** https://jonathanesteban.dev
+- Automatización de procesos con n8n y Make
+- Agentes de IA y chatbots
+- Desarrollo web con React, Astro, Next.js
+- APIs RESTful y GraphQL
+- Consultoría tecnológica

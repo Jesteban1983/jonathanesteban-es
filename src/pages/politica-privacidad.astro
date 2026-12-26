@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, CONTACT } from '../data/siteConfig';
+---
+
+<BaseLayout
+  title="Política de Privacidad"
+  description="Política de Privacidad de jonathanesteban.es. Información sobre el tratamiento de datos personales."
+  noIndex
+>
+  <section class="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:px-8">
+    <h1 class="mb-8 text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">Política de Privacidad</h1>
+
+    <div class="prose prose-sm max-w-none space-y-6 text-text-secondary">
+      <h2 class="text-xl font-semibold text-text-primary">1. Responsable del tratamiento</h2>
+      <p>
+        El responsable del tratamiento de los datos personales recogidos a través de este sitio web es {SITE.name}, con correo electrónico de contacto {CONTACT.email}.
+      </p>
+
+      <h2 class="text-xl font-semibold text-text-primary">2. Finalidad del tratamiento</h2>
+      <p>Los datos personales proporcionados a través de los formularios de contacto serán utilizados para:</p>
+      <ul class="list-disc pl-6 space-y-1">
+        <li>Gestionar las consultas y solicitudes de información realizadas.</li>
+        <li>Prestar los servicios de soporte técnico contratados.</li>
+        <li>Enviar comunicaciones comerciales, en caso de haber prestado consentimiento expreso.</li>
+      </ul>
+
+      <h2 class="text-xl font-semibold text-text-primary">3. Legitimación</h2>
+      <p>
+        La base legal para el tratamiento de datos es el consentimiento del usuario, manifestado mediante la cumplimentación y envío de los formularios, así como la relación contractual derivada de la prestación de servicios.
+      </p>
+
+      <h2 class="text-xl font-semibold text-text-primary">4. Conservación de los datos</h2>
+      <p>
+        Los datos se conservarán durante el tiempo necesario para atender la solicitud o mientras exista una relación contractual, y posteriormente durante los plazos legales establecidos.
+      </p>
+
+      <h2 class="text-xl font-semibold text-text-primary">5. Derechos del usuario</h2>
+      <p>El usuario puede ejercer sus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición enviando un correo a {CONTACT.email}.</p>
+    </div>
+  </section>
+</BaseLayout>

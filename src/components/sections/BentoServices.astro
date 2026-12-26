@@ -1,0 +1,113 @@
+---
+// BentoServices — Cuadrícula asimétrica de servicios con glassmorphism
+import { SERVICES } from '../../data/siteConfig';
+import Button from '../ui/Button.astro';
+---
+
+<section
+  id="servicios"
+  class="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8"
+  aria-label="Servicios"
+>
+  <!-- Encabezado -->
+  <div class="mx-auto mb-14 max-w-2xl text-center" data-reveal>
+    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+      <span class="text-gradient">Servicios adaptados a ti</span>
+    </h2>
+    <p class="mt-4 text-lg text-text-secondary">
+      Tanto si necesitas ayuda con tu ordenador de casa como si buscas soporte profesional para tu negocio, tengo un plan para ti.
+    </p>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    <!-- Columna: Particulares -->
+    <div data-reveal>
+      <div class="group relative h-full overflow-hidden rounded-2xl border border-border-subtle bg-bg-surface/80 backdrop-blur-sm p-8 transition-all duration-500 hover:-translate-y-2 hover:border-accent-brand/30 hover:shadow-xl hover:shadow-accent-brand/5">
+        <!-- Orbe decorativo hover -->
+        <div class="pointer-events-none absolute -right-16 -top-16 size-40 rounded-full bg-accent-brand/5 blur-[60px] transition-all duration-700 group-hover:scale-[2] group-hover:bg-accent-brand/10" aria-hidden="true"></div>
+        <h3 class="relative mb-2 text-2xl font-bold text-text-primary">
+          {SERVICES.individuals.title}
+        </h3>
+        <p class="relative mb-6 text-text-secondary">
+          {SERVICES.individuals.description}
+        </p>
+        <ul class="relative space-y-4">
+          {SERVICES.individuals.items.map((item, i) => (
+            <li class="flex gap-4 transition-all duration-300" style={`transition-delay: ${i * 50}ms`}>
+              <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-brand/10 text-accent-brand transition-all duration-300 group-hover:bg-accent-brand/20 group-hover:scale-110">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-text-primary">{item.label}</h4>
+                <p class="text-sm text-text-secondary">{item.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="relative mt-8">
+          <Button href={"/particulares"} variant="secondary" size="md">
+            Ver servicios para particulares →
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna: Pymes y Autónomos -->
+    <div data-reveal>
+      <div class="group relative h-full overflow-hidden rounded-2xl border border-border-subtle bg-bg-surface/80 backdrop-blur-sm p-8 transition-all duration-500 hover:-translate-y-2 hover:border-accent-cta/30 hover:shadow-xl hover:shadow-accent-cta/5">
+        <div class="pointer-events-none absolute -right-16 -top-16 size-40 rounded-full bg-accent-cta/5 blur-[60px] transition-all duration-700 group-hover:scale-[2] group-hover:bg-accent-cta/10" aria-hidden="true"></div>
+        <h3 class="relative mb-2 text-2xl font-bold text-text-primary">
+          {SERVICES.businesses.title}
+        </h3>
+        <p class="relative mb-6 text-text-secondary">
+          {SERVICES.businesses.description}
+        </p>
+        <ul class="relative space-y-4">
+          {SERVICES.businesses.items.map((item, i) => (
+            <li class="flex gap-4 transition-all duration-300" style={`transition-delay: ${i * 50}ms`}>
+              <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-cta/10 text-accent-cta transition-all duration-300 group-hover:bg-accent-cta/20 group-hover:scale-110">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-text-primary">{item.label}</h4>
+                <p class="text-sm text-text-secondary">{item.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="relative mt-8">
+          <Button href={"/empresas"} variant="secondary" size="md">
+            Ver servicios para empresas →
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

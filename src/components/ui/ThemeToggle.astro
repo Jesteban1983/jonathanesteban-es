@@ -1,0 +1,106 @@
+---
+// ThemeToggle — Interruptor Modo Claro/Oscuro con animación 3D
+// Persiste el cambio tras navegaciones con astro:after-swap
+---
+
+<button
+  id="theme-toggle"
+  class="relative inline-flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-200 hover:bg-bg-surface-elevated active:scale-[0.95] focus-visible:ring-2 focus-visible:ring-accent-brand"
+  aria-label="Cambiar modo claro/oscuro"
+  title="Cambiar modo claro/oscuro"
+>
+  <span class="relative flex items-center justify-center" id="theme-toggle-inner">
+    <!-- Icono sol (modo claro) — visible por defecto -->
+    <svg
+      id="theme-toggle-sun"
+      class="size-5 text-amber-500 transition-all duration-500"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2" />
+      <path d="M12 20v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+      <path d="m6.34 17.66-1.41 1.41" />
+      <path d="m19.07 4.93-1.41 1.41" />
+    </svg>
+    <!-- Icono luna (modo oscuro) — oculto por defecto -->
+    <svg
+      id="theme-toggle-moon"
+      class="absolute inset-0 size-5 text-sky-400 transition-all duration-500"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+  </span>
+</button>
+
+<script>
+  const toggle = document.getElementById('theme-toggle');
+  const inner = document.getElementById('theme-toggle-inner');
+  const sunIcon = document.getElementById('theme-toggle-sun');
+  const moonIcon = document.getElementById('theme-toggle-moon');
+
+  function updateIcons(animate = false) {
+    const isDark = document.documentElement.classList.contains('dark');
+    if (animate && inner) {
+      inner.style.transform = 'rotateY(90deg) scale(0.75)';
+      inner.style.opacity = '0';
+      setTimeout(() => {
+        if (sunIcon && moonIcon) {
+          sunIcon.style.opacity = isDark ? '0' : '1';
+          sunIcon.style.transform = isDark ? 'rotate(-90deg) scale(0.5)' : 'rotate(0deg) scale(1)';
+          moonIcon.style.opacity = isDark ? '1' : '0';
+          moonIcon.style.transform = isDark ? 'rotate(0deg) scale(1)' : 'rotate(90deg) scale(0.5)';
+        }
+        if (inner) {
+          inner.style.transform = 'rotateY(0deg) scale(1)';
+          inner.style.opacity = '1';
+        }
+      }, 150);
+    } else {
+      if (sunIcon && moonIcon) {
+        sunIcon.style.opacity = isDark ? '0' : '1';
+        sunIcon.style.transform = isDark ? 'rotate(-90deg) scale(0.5)' : 'rotate(0deg) scale(1)';
+        moonIcon.style.opacity = isDark ? '1' : '0';
+        moonIcon.style.transform = isDark ? 'rotate(0deg) scale(1)' : 'rotate(90deg) scale(0.5)';
+      }
+    }
+  }
+
+  function toggleTheme() {
+    const isDark = document.documentElement.classList.contains('dark');
+    if (isDark) {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    }
+    updateIcons(true);
+  }
+
+  toggle?.addEventListener('click', toggleTheme);
+
+  // Re-aplicar estado tras navegación con ClientRouter
+  document.addEventListener('astro:after-swap', () => {
+    updateIcons(false);
+  });
+
+  // Estado inicial
+  updateIcons(false);
+</script>

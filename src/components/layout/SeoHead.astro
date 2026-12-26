@@ -1,0 +1,103 @@
+---
+// SeoHead — Meta tags, JSON-LD, Open Graph, Twitter Cards
+import { SITE, CONTACT, SOCIAL } from '../../data/siteConfig';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  noIndex?: boolean;
+  isHome?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  canonical = `${SITE.url}${Astro.url.pathname}`,
+  ogImage = `${SITE.url}${SITE.ogImage}`,
+  noIndex = false,
+  isHome = false,
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = isHome ? title : `${title} | ${SITE.name}`;
+
+// JSON-LD base: LocalBusiness + Person
+const localBusinessLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${SITE.url}/#localbusiness`,
+  name: SITE.name,
+  url: SITE.url,
+  image: ogImage,
+  telephone: CONTACT.phone,
+  email: CONTACT.email,
+  description: SITE.description,
+  areaServed: CONTACT.serviceArea.map((city) => ({
+    '@type': 'City',
+    name: city,
+  })),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: CONTACT.address.city,
+    addressRegion: CONTACT.address.province,
+    addressCountry: CONTACT.address.country,
+  },
+  openingHoursSpecification: CONTACT.hours.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.day,
+    opens: h.hours.split(' / ')[0]?.split(' – ')[0] || '10:00',
+    closes: h.hours.split(' / ')[0]?.split(' – ')[1] || '20:00',
+  })),
+  priceRange: '€€',
+  sameAs: [SOCIAL.youtube, SOCIAL.tiktok, SOCIAL.instagram, SOCIAL.facebook, SOCIAL.linkedin],
+};
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${SITE.url}/#person`,
+  name: SITE.name,
+  url: SITE.url,
+  sameAs: [SOCIAL.youtube, SOCIAL.tiktok, SOCIAL.instagram, SOCIAL.facebook, SOCIAL.linkedin, SITE.domainB2B],
+};
+
+// Combinar con JSON-LD adicional (FAQPage, etc.)
+const graphLd = jsonLd
+  ? { '@context': 'https://schema.org', '@graph': [localBusinessLd, personLd, jsonLd] }
+  : { '@context': 'https://schema.org', '@graph': [localBusinessLd, personLd] };
+---
+
+<!-- Meta charset and viewport -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Title & Description -->
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+
+<!-- Canonical -->
+<link rel="canonical" href={canonical} />
+
+<!-- Robots -->
+{noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph -->
+<meta property="og:type" content={isHome ? 'website' : 'website'} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:site_name" content={SITE.name} />
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- JSON-LD Structured Data -->
+<script is:inline type="application/ld+json" set:html={JSON.stringify(graphLd)} />

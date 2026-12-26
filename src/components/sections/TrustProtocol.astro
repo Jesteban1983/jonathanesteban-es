@@ -1,0 +1,47 @@
+---
+// TrustProtocol — Protocolo de Confianza en 3 pasos con glassmorphism
+import { TRUST_STEPS } from '../../data/siteConfig';
+---
+
+<section
+  class="relative border-t border-border-subtle bg-bg-surface"
+  aria-label="Protocolo de confianza"
+>
+  <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+    <!-- Encabezado -->
+    <div class="mx-auto mb-14 max-w-2xl text-center" data-reveal>
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+        <span class="text-gradient">Así trabajo</span>
+      </h2>
+      <p class="mt-4 text-lg text-text-secondary">
+        Un proceso claro, transparente y sin compromiso. Porque tu tranquilidad es lo primero.
+      </p>
+    </div>
+
+    <!-- Pasos -->
+    <div class="grid gap-8 md:grid-cols-3">
+      {TRUST_STEPS.map((step, i) => (
+        <div
+          class="group relative overflow-hidden rounded-2xl border border-border-subtle bg-bg-canvas/80 backdrop-blur-sm p-8 text-center transition-all duration-500 hover:-translate-y-2 hover:border-accent-brand/30 hover:shadow-xl hover:shadow-accent-brand/5"
+          data-reveal
+          style={`--stagger-index: ${i}`}
+        >
+          <!-- Orbe decorativo hover -->
+          <div class="pointer-events-none absolute -left-20 -top-20 size-40 rounded-full bg-accent-brand/5 blur-[60px] transition-all duration-700 group-hover:scale-[2.5] group-hover:bg-accent-brand/10" aria-hidden="true"></div>
+
+          <!-- Número de paso -->
+          <div class="relative mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-accent-brand/10 text-2xl font-bold text-accent-brand transition-all duration-300 group-hover:scale-110 group-hover:bg-accent-brand/20">
+            {step.step}
+          </div>
+
+          <h3 class="relative mb-3 text-xl font-bold text-text-primary">
+            {step.title}
+          </h3>
+          <p class="relative text-sm leading-relaxed text-text-secondary">
+            {step.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

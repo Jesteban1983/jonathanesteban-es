@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BalayageBg from '../components/ui/BalayageBg.astro';
+import Button from '../components/ui/Button.astro';
+import { CONTACT } from '../data/siteConfig';
+---
+
+<BaseLayout
+  title="Soporte Informático en L'Hospitalet de Llobregat"
+  description="Técnico informático en L'Hospitalet de Llobregat. Reparación de ordenadores, soporte a domicilio y para empresas. Diagnóstico gratuito y sin compromiso."
+>
+  <section class="relative overflow-hidden px-4 pt-8 pb-20 sm:px-6 lg:px-8" aria-label="Soporte en L'Hospitalet">
+    <BalayageBg />
+
+    <div class="mx-auto max-w-3xl text-center" data-reveal>
+      <h1 class="text-4xl font-bold tracking-tight text-text-primary sm:text-5xl">
+        Técnico informático en L'Hospitalet de Llobregat
+      </h1>
+      <p class="mt-4 text-lg text-text-secondary">
+        ¿Vives o trabajas en L'Hospitalet y necesitas ayuda con tu ordenador, red o servidores? Estoy en la ciudad, me desplazo a tu domicilio o negocio, y también ofrezco soporte remoto inmediato.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-12 max-w-2xl space-y-4" data-reveal>
+      <div class="flex items-start gap-4 rounded-2xl border border-border-subtle bg-bg-surface p-6">
+        <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-brand/10 text-accent-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 1-6 6" /><path d="M6 8a6 6 0 0 0 6 6" /><circle cx="12" cy="8" r="3" /><path d="M12 14v7" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-semibold text-text-primary">Atención en toda la ciudad</h2>
+          <p class="text-sm text-text-secondary">Cubro todos los barrios de L'Hospitalet: Centro, Sanfeliu, La Florida, Pubilla Cases, Collblanc, La Torrassa, Santa Eulàlia, Gran Via Sur y Bellvitge.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-4 rounded-2xl border border-border-subtle bg-bg-surface p-6">
+        <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-brand/10 text-accent-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-semibold text-text-primary">Todos los servicios</h2>
+          <p class="text-sm text-text-secondary">Reparación de ordenadores y portátiles, limpieza y optimización, eliminación de virus, configuración de redes WiFi, montaje de PCs, y soporte técnico para empresas.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-4 rounded-2xl border border-border-subtle bg-bg-surface p-6">
+        <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-brand/10 text-accent-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z" /><circle cx="12" cy="10" r="3" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-semibold text-text-primary">Diagnóstico gratuito a domicilio</h2>
+          <p class="text-sm text-text-secondary">Te visito en tu casa o negocio, reviso el equipo y te doy un presupuesto cerrado sin compromiso. Solo pagas si aceptas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 text-center" data-reveal>
+      <Button href={CONTACT.whatsappLink} variant="primary" size="lg" external>
+        Consultar por WhatsApp
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

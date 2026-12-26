@@ -1,0 +1,39 @@
+---
+// MobileBar — Barra inferior fija para móviles con acceso directo a WhatsApp
+import { CONTACT } from '../../data/siteConfig';
+---
+
+<div
+  id="mobile-bar"
+  class="fixed bottom-0 left-0 right-0 z-50 border-t border-border-subtle bg-bg-canvas/80 backdrop-blur-xl md:hidden"
+>
+  <div class="flex items-center justify-between px-4 py-2.5">
+    <a
+      href={CONTACT.whatsappLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group relative flex flex-1 items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-accent-cta px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-accent-cta/25 transition-all duration-300 active:scale-[0.97]"
+    >
+      <!-- Shimmer overlay en hover -->
+      <span class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true">
+        <span class="absolute inset-0 animate-shimmer"></span>
+      </span>
+      <svg
+        class="relative z-10 size-[18px]"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+      <span class="relative z-10">WhatsApp</span>
+    </a>
+  </div>
+</div>
+
+<!-- Espaciador para evitar que el contenido quede oculto tras la barra -->
+<div class="h-[68px] md:hidden" aria-hidden="true"></div>

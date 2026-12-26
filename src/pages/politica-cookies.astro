@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT } from '../data/siteConfig';
+---
+
+<BaseLayout
+  title="Política de Cookies"
+  description="Política de Cookies de jonathanesteban.es. Información sobre el uso de cookies en el sitio web."
+  noIndex
+>
+  <section class="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:px-8">
+    <h1 class="mb-8 text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">Política de Cookies</h1>
+
+    <div class="prose prose-sm max-w-none space-y-6 text-text-secondary">
+      <h2 class="text-xl font-semibold text-text-primary">1. ¿Qué son las cookies?</h2>
+      <p>
+        Las cookies son pequeños archivos de texto que se almacenan en el navegador del usuario cuando visita un sitio web. Permiten recordar preferencias y mejorar la experiencia de navegación.
+      </p>
+
+      <h2 class="text-xl font-semibold text-text-primary">2. Cookies utilizadas</h2>
+      <p>Este sitio web utiliza únicamente cookies técnicas necesarias para el funcionamiento:</p>
+      <ul class="list-disc pl-6 space-y-1">
+        <li><strong>Cookie de preferencia de tema:</strong> Almacena la selección de modo claro/oscuro del usuario (localStorage).</li>
+        <li><strong>Cookies de Cloudflare:</strong> Cookies técnicas necesarias para la seguridad y rendimiento del sitio.</li>
+      </ul>
+      <p>No se utilizan cookies de terceros con fines de rastreo, publicidad ni análisis.</p>
+
+      <h2 class="text-xl font-semibold text-text-primary">3. Gestión de cookies</h2>
+      <p>
+        El usuario puede configurar su navegador para rechazar todas las cookies o para recibir una notificación antes de que se almacenen. La desactivación de cookies técnicas puede afectar al funcionamiento del sitio.
+      </p>
+
+      <h2 class="text-xl font-semibold text-text-primary">4. Más información</h2>
+      <p>
+        Para cualquier duda sobre esta política de cookies, puede contactar a través de {CONTACT.email}.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

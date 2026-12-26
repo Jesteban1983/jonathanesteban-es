@@ -1,0 +1,83 @@
+---
+// TrustedBrands — Franja de marcas al pie del Hero
+// Todos los SVGs tienen viewBox cuadrado con contenido ~71% del área
+// Un solo tamaño uniforme para todos
+---
+
+<div class="mx-auto mt-12 max-w-5xl border-t border-border-subtle pt-6" data-reveal>
+  <p class="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-text-secondary/50">
+    Trabajamos con
+  </p>
+
+  <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
+    <span class="brand-box">
+      <img src="/assets/brands/microsoft.svg" alt="Microsoft" loading="lazy" decoding="async" />
+    </span>
+    <span class="brand-box">
+      <img src="/assets/brands/google.svg" alt="Google" loading="lazy" decoding="async" />
+    </span>
+    <span class="brand-box">
+      <img src="/assets/brands/intel.svg" alt="Intel" loading="lazy" decoding="async" />
+    </span>
+    <span class="brand-box">
+      <img src="/assets/brands/amd.svg" alt="AMD" loading="lazy" decoding="async" />
+    </span>
+    <span class="brand-box">
+      <img src="/assets/brands/nvidia.svg" alt="NVIDIA" loading="lazy" decoding="async" />
+    </span>
+    <span class="brand-box">
+      <img src="/assets/brands/hp.svg" alt="HP" loading="lazy" decoding="async" />
+    </span>
+    <span class="brand-box">
+      <img src="/assets/brands/cloudflare.svg" alt="Cloudflare" loading="lazy" decoding="async" />
+    </span>
+    <span class="brand-box">
+      <img src="/assets/brands/eset.svg" alt="ESET" loading="lazy" decoding="async" />
+    </span>
+    <span class="brand-box">
+      <img src="/assets/brands/lenovo.svg" alt="Lenovo" loading="lazy" decoding="async" />
+    </span>
+    <span class="brand-box">
+      <img src="/assets/brands/tplink.svg" alt="TP-Link" loading="lazy" decoding="async" />
+    </span>
+    <span class="brand-box">
+      <img src="/assets/brands/cisco.svg" alt="Cisco" loading="lazy" decoding="async" />
+    </span>
+  </div>
+</div>
+
+<style is:global>
+  /*
+    Todos los SVGs tienen viewBox cuadrado con contenido centrado.
+    El contenedor cuadrado con object-fit:contain garantiza
+    que TODOS los logos se vean del mismo tamaño visual.
+  */
+  .brand-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.5rem;       /* 88px */
+    height: 3rem;        /* 48px — todos iguales */
+  }
+  .brand-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0);
+    opacity: 0.4;
+    transition: opacity 0.3s ease;
+  }
+  .brand-box img:hover {
+    opacity: 1;
+  }
+
+  /* ── Dark mode: silueta blanca ── */
+  .dark .brand-box img {
+    filter: brightness(0) invert(1);
+    opacity: 0.35;
+  }
+  .dark .brand-box img:hover {
+    opacity: 1;
+  }
+</style>

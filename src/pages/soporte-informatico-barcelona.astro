@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BalayageBg from '../components/ui/BalayageBg.astro';
+import Button from '../components/ui/Button.astro';
+import { CONTACT } from '../data/siteConfig';
+---
+
+<BaseLayout
+  title="Soporte Informático en Barcelona"
+  description="Técnico informático en Barcelona. Reparación de ordenadores, soporte a domicilio y para empresas en toda la ciudad. Diagnóstico gratuito y sin compromiso."
+>
+  <section class="relative overflow-hidden px-4 pt-8 pb-20 sm:px-6 lg:px-8" aria-label="Soporte en Barcelona">
+    <BalayageBg />
+
+    <div class="mx-auto max-w-3xl text-center" data-reveal>
+      <h1 class="text-4xl font-bold tracking-tight text-text-primary sm:text-5xl">
+        Técnico informático en Barcelona
+      </h1>
+      <p class="mt-4 text-lg text-text-secondary">
+        ¿Necesitas un informático de confianza en Barcelona? Me desplazo a tu domicilio o negocio en toda la ciudad. Diagnóstico gratuito, presupuesto cerrado y seguimiento a las 48h.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-12 max-w-2xl space-y-4" data-reveal>
+      <div class="flex items-start gap-4 rounded-2xl border border-border-subtle bg-bg-surface p-6">
+        <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-brand/10 text-accent-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 1-6 6" /><path d="M6 8a6 6 0 0 0 6 6" /><circle cx="12" cy="8" r="3" /><path d="M12 14v7" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-semibold text-text-primary">Cobertura en toda Barcelona</h2>
+          <p class="text-sm text-text-secondary">Atiendo en todos los distritos: Ciutat Vella, Eixample, Gràcia, Horta-Guinardó, Les Corts, Nou Barris, Sant Andreu, Sant Martí, Sants-Montjuïc y Sarrià-Sant Gervasi.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-4 rounded-2xl border border-border-subtle bg-bg-surface p-6">
+        <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-brand/10 text-accent-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-semibold text-text-primary">Para casa y para empresa</h2>
+          <p class="text-sm text-text-secondary">Desde reparar tu ordenador personal hasta gestionar toda la infraestructura IT de tu negocio. Planes de mantenimiento mensual para pymes y autónomos.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-4 rounded-2xl border border-border-subtle bg-bg-surface p-6">
+        <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-brand/10 text-accent-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-semibold text-text-primary">Respuesta rápida, también remoto</h2>
+          <p class="text-sm text-text-secondary">Para urgencias, ofrezco soporte remoto en menos de 2 horas. Y si necesitas visita presencial, concertamos cita en 24-48h.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 text-center" data-reveal>
+      <Button href={CONTACT.whatsappLink} variant="primary" size="lg" external>
+        Consultar por WhatsApp
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

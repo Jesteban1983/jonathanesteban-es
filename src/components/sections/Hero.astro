@@ -1,0 +1,97 @@
+---
+// Hero — Sección principal de portada con BalayageBg
+import BalayageBg from '../ui/BalayageBg.astro';
+import Button from '../ui/Button.astro';
+import TrustedBrands from './TrustedBrands.astro';
+import { HERO, CONTACT } from '../../data/siteConfig';
+---
+
+<section
+  class="relative flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center overflow-hidden px-4 pt-8 pb-16 text-center"
+  aria-label="Hero principal"
+>
+  <BalayageBg />
+
+  <!-- Badge de disponibilidad -->
+  <div
+    class="animate-pulse-soft mb-6 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-surface/80 px-4 py-1.5 text-xs font-medium text-text-secondary backdrop-blur-sm"
+    data-reveal
+  >
+    <span class="size-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+    {HERO.badge}
+  </div>
+
+  <!-- Título principal con gradiente -->
+  <h1
+    class="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+    data-reveal
+  >
+    <span class="text-gradient-subtle">{HERO.title}</span>
+  </h1>
+
+  <!-- Subtítulo -->
+  <p
+    class="mt-6 max-w-2xl text-lg leading-relaxed text-text-secondary sm:text-xl"
+    data-reveal
+  >
+    {HERO.subtitle}
+  </p>
+
+  <!-- CTAs -->
+  <div
+    class="mt-8 flex flex-col items-center gap-4 sm:flex-row"
+    data-reveal
+  >
+    <Button href={CONTACT.whatsappLink} variant="primary" size="lg" external>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+      {HERO.ctaPrimary}
+    </Button>
+    <Button href="/#tarifas" variant="secondary" size="lg">
+      {HERO.ctaSecondary}
+    </Button>
+  </div>
+
+  <!-- Franja de confianza -->
+  <div
+    class="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3"
+    data-reveal
+  >
+    {HERO.trustStrip.map((item, i) => (
+      <div
+        class="flex items-center gap-2 text-sm font-medium text-text-secondary transition-all duration-300 hover:translate-y-[-2px]"
+        style={`--stagger-index: ${i}`}
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="shrink-0 text-accent-cta"
+        >
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+        {item}
+      </div>
+    ))}
+  </div>
+
+  <!-- Marcas partners al pie del Hero -->
+  <TrustedBrands />
+</section>

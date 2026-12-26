@@ -1,0 +1,65 @@
+---
+// BalayageBg — Fondo aurora/mesh animado con orbes + rejilla + glow
+// 3 orbes con parallax lento, rejilla arquitectónica, máscara radial
+// Animación multiorbe fluida tipo aurora boreal
+---
+
+<div
+  class="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+  aria-hidden="true"
+>
+  <!-- Orbe 1 — Azul índigo (grande, lento) -->
+  <div
+    class="animate-ambient-drift absolute -left-[10%] -top-[10%] h-[55%] w-[55%] rounded-full"
+    style="background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, rgba(37,99,235,0) 70%); filter: blur(120px);"
+  ></div>
+
+  <!-- Orbe 2 — Cian eléctrico (medio, dirección inversa) -->
+  <div
+    class="animate-ambient-drift-reverse absolute -right-[5%] top-[15%] h-[45%] w-[45%] rounded-full"
+    style="background: radial-gradient(circle, rgba(56,189,248,0.12) 0%, rgba(56,189,248,0) 70%); filter: blur(110px);"
+  ></div>
+
+  <!-- Orbe 3 — Esmeralda (mediano, offset inferior) -->
+  <div
+    class="animate-ambient-drift absolute bottom-[0%] left-[20%] h-[40%] w-[40%] rounded-full"
+    style="background: radial-gradient(circle, rgba(16,185,129,0.10) 0%, rgba(16,185,129,0) 70%); filter: blur(120px);"
+  ></div>
+
+  <!-- Orbe 4 — Violeta sutil (muy grande, muy lento, esquina) -->
+  <div
+    class="animate-ambient-drift-reverse absolute -bottom-[15%] -right-[10%] h-[60%] w-[60%] rounded-full"
+    style="background: radial-gradient(circle, rgba(139,92,246,0.06) 0%, rgba(139,92,246,0) 70%); filter: blur(140px);"
+  ></div>
+
+  <!-- Rejilla arquitectónica con máscara radial -->
+  <div
+    class="absolute inset-0"
+    style="
+      background-image: radial-gradient(rgba(15,23,42,0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+    "
+  ></div>
+</div>
+
+<style is:global>
+  /* Modo oscuro: intensificar colores y opacidad */
+  .dark .animate-ambient-drift:first-of-type {
+    background: radial-gradient(circle, rgba(37,99,235,0.25) 0%, rgba(37,99,235,0) 70%) !important;
+  }
+  .dark .animate-ambient-drift-reverse:first-of-type {
+    background: radial-gradient(circle, rgba(56,189,248,0.16) 0%, rgba(56,189,248,0) 70%) !important;
+  }
+  .dark .animate-ambient-drift:nth-of-type(3) {
+    background: radial-gradient(circle, rgba(16,185,129,0.14) 0%, rgba(16,185,129,0) 70%) !important;
+  }
+  .dark .animate-ambient-drift-reverse:nth-of-type(2) {
+    background: radial-gradient(circle, rgba(139,92,246,0.10) 0%, rgba(139,92,246,0) 70%) !important;
+  }
+  /* Rejilla más sutil en oscuro */
+  .dark [style*="background-image: radial-gradient"] {
+    background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px) !important;
+  }
+</style>

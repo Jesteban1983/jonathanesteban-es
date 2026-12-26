@@ -1,0 +1,42 @@
+---
+// B2bBridge — Banner puente hacia jonathanesteban.dev con glow
+import { B2B_BRIDGE } from '../../data/siteConfig';
+import Button from '../ui/Button.astro';
+---
+
+<section
+  class="relative mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8"
+  aria-label="Puente B2B"
+>
+  <div
+    class="group relative overflow-hidden rounded-2xl border border-accent-brand/20 bg-gradient-to-br from-accent-brand/5 via-accent-brand/10 to-transparent p-8 sm:p-12 transition-all duration-500 hover:border-accent-brand/30 hover:shadow-xl hover:shadow-accent-brand/5"
+    data-reveal
+  >
+    <!-- Orbes decorativos -->
+    <div
+      class="pointer-events-none absolute -right-10 -top-10 size-64 rounded-full bg-accent-brand/10 blur-[80px] transition-all duration-700 group-hover:scale-150 group-hover:bg-accent-brand/15"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute -bottom-20 -left-20 size-48 rounded-full bg-accent-cta/8 blur-[70px] transition-all duration-700 group-hover:scale-150"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 max-w-2xl">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
+        <span class="text-gradient">{B2B_BRIDGE.title}</span>
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-text-secondary sm:text-lg">
+        {B2B_BRIDGE.description}
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <Button href={B2B_BRIDGE.href} variant="primary" size="md" external>
+          {B2B_BRIDGE.cta} ↗
+        </Button>
+        <Button href={B2B_BRIDGE.internalHref} variant="ghost" size="md">
+          Más información →
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

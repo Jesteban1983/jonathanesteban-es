@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BalayageBg from '../components/ui/BalayageBg.astro';
+import Button from '../components/ui/Button.astro';
+import { SERVICES, CONTACT } from '../data/siteConfig';
+---
+
+<BaseLayout
+  title="Servicios para Empresas y Autónomos"
+  description="Soporte informático profesional para pymes y autónomos en L'Hospitalet y Barcelona. Helpdesk, mantenimiento mensual, redes, licencias y correo corporativo."
+>
+  <section class="relative overflow-hidden px-4 pt-8 pb-20 sm:px-6 lg:px-8" aria-label="Servicios para empresas">
+    <!-- Background image -->
+    <img
+      src="/assets/img/servers.webp"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-20 h-full w-full select-none object-cover opacity-10"
+      style="object-position: center 40%;"
+      width="1920"
+      height="1024"
+      loading="lazy"
+      decoding="async"
+    />
+    <BalayageBg />
+
+    <div class="mx-auto max-w-3xl text-center" data-reveal>
+      <h1 class="text-4xl font-bold tracking-tight text-text-primary sm:text-5xl">
+        Servicios para empresas y autónomos
+      </h1>
+      <p class="mt-4 text-lg text-text-secondary">
+        {SERVICES.businesses.description}
+      </p>
+    </div>
+
+    <div class="mx-auto mt-14 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {SERVICES.businesses.items.map((item, i) => (
+        <div
+          class="rounded-2xl border border-border-subtle bg-bg-surface p-8 transition-all duration-200 hover:-translate-y-1 hover:border-accent-brand/30"
+          data-reveal
+          style={`--stagger-index: ${i}`}
+        >
+          <div class="mb-4 flex size-12 items-center justify-center rounded-xl bg-accent-cta/10 text-accent-cta">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+            </svg>
+          </div>
+          <h2 class="text-xl font-bold text-text-primary">{item.label}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-text-secondary">{item.description}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 text-center" data-reveal>
+      <Button href={CONTACT.whatsappLink} variant="primary" size="lg" external>
+        Solicitar presupuesto
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

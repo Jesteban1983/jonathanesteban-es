@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BalayageBg from '../components/ui/BalayageBg.astro';
+import Button from '../components/ui/Button.astro';
+import { B2B_BRIDGE } from '../data/siteConfig';
+---
+
+<BaseLayout
+  title="IA, Automatización y Desarrollo Full-Stack"
+  description="Automatización de procesos, chatbots con IA, desarrollo web y aplicaciones a medida. Por Jonathan Esteban."
+>
+  <section class="relative overflow-hidden px-4 pt-8 pb-20 sm:px-6 lg:px-8" aria-label="IA y automatización">
+    <!-- Background image -->
+    <img
+      src="/assets/img/ai-automation.webp"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-20 h-full w-full select-none object-cover opacity-10"
+      style="object-position: center 40%;"
+      width="1920"
+      height="1024"
+      loading="lazy"
+      decoding="async"
+    />
+    <BalayageBg />
+
+    <div class="mx-auto max-w-3xl text-center" data-reveal>
+      <h1 class="text-4xl font-bold tracking-tight text-text-primary sm:text-5xl">
+        Desarrollo Full-Stack, Automatización e IA
+      </h1>
+      <p class="mt-4 text-lg text-text-secondary">
+        Además del soporte técnico, desarrollo soluciones digitales a medida para hacer crecer tu negocio.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-14 grid max-w-4xl gap-6 sm:grid-cols-2">
+      <div class="rounded-2xl border border-border-subtle bg-bg-surface p-8 transition-all duration-200 hover:-translate-y-1 hover:border-accent-brand/30" data-reveal>
+        <h2 class="mb-4 text-xl font-bold text-text-primary">Automatización de procesos</h2>
+        <ul class="space-y-2 text-sm text-text-secondary">
+          <li>• Automatización de tareas repetitivas con n8n y Make</li>
+          <li>• Integración de APIs y servicios</li>
+          <li>• Flujos de trabajo personalizados</li>
+          <li>• Web scraping y extracción de datos</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-border-subtle bg-bg-surface p-8 transition-all duration-200 hover:-translate-y-1 hover:border-accent-brand/30" data-reveal>
+        <h2 class="mb-4 text-xl font-bold text-text-primary">Agentes de IA y Chatbots</h2>
+        <ul class="space-y-2 text-sm text-text-secondary">
+          <li>• Chatbots inteligentes para atención al cliente</li>
+          <li>• Agentes autónomos con IA</li>
+          <li>• Procesamiento de lenguaje natural</li>
+          <li>• Integración con WhatsApp y Telegram</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-border-subtle bg-bg-surface p-8 transition-all duration-200 hover:-translate-y-1 hover:border-accent-brand/30" data-reveal>
+        <h2 class="mb-4 text-xl font-bold text-text-primary">Desarrollo Web y Apps</h2>
+        <ul class="space-y-2 text-sm text-text-secondary">
+          <li>• Aplicaciones web con React, Astro y Next.js</li>
+          <li>• APIs RESTful y GraphQL</li>
+          <li>• Bases de datos y cloud</li>
+          <li>• Landing pages y sitios corporativos</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-border-subtle bg-bg-surface p-8 transition-all duration-200 hover:-translate-y-1 hover:border-accent-brand/30" data-reveal>
+        <h2 class="mb-4 text-xl font-bold text-text-primary">Consultoría Tecnológica</h2>
+        <ul class="space-y-2 text-sm text-text-secondary">
+          <li>• Asesoría en transformación digital</li>
+          <li>• Auditoría de sistemas y seguridad</li>
+          <li>• Migración a la nube</li>
+          <li>• Formación y capacitación</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 text-center" data-reveal>
+      <Button href={B2B_BRIDGE.href} variant="primary" size="lg" external>
+        {B2B_BRIDGE.cta} ↗
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

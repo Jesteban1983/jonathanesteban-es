@@ -1,0 +1,44 @@
+---
+// ScrollReveal — IntersectionObserver nativo para animaciones al scroll
+// Con efecto blur + scale + fade, staggered, sin librerías
+---
+
+<script>
+  // Marcar JS como activo para activar data-reveal (fallback visible sin JS)
+  document.documentElement.classList.add('js-ready');
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initScrollReveal();
+  });
+
+  document.addEventListener('astro:after-swap', () => {
+    initScrollReveal();
+  });
+
+  function initScrollReveal() {
+    const revealElements = document.querySelectorAll('[data-reveal]:not([data-revealed])');
+    if (revealElements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            // Pequeño delay escalonado para evitar saturación
+            const stagger = parseFloat(entry.target.style.getPropertyValue('--stagger-index')) || 0;
+            const delay = 50 + stagger * 80;
+            setTimeout(() => {
+              entry.target.setAttribute('data-revealed', 'true');
+            }, delay);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.08,
+        rootMargin: '0px 0px -40px 0px',
+      }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+  }
+</script>
